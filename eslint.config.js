@@ -10,6 +10,25 @@ export default [
   ...tseslint.configs.recommended,
 
   {
+    files: ['public/assets/*.js'],
+    languageOptions: {
+      globals: Object.fromEntries(
+        [
+          'window',
+          'document',
+          'navigator',
+          'matchMedia',
+          'setTimeout',
+          'setInterval',
+          'requestAnimationFrame',
+          'cancelAnimationFrame',
+          'IntersectionObserver',
+        ].map((name) => [name, 'readonly']),
+      ),
+    },
+  },
+
+  {
     files: ['**/*.astro'],
     languageOptions: {
       parser: astroParser,
