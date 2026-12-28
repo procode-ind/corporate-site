@@ -211,13 +211,13 @@ footer a:hover{color:var(--fg)}
 /* iguana pose: body is fixed; tail (two segments) and head pivot to lift now and then */
 .iguana .part{position:absolute;inset:0}
 .iguana .body{clip-path:polygon(45.5% 0,74.6% 0,74.6% 46.8%,78.8% 54.5%,83.3% 76.3%,100% 76.3%,100% 100%,45.5% 100%)}
-.iguana .tail{clip-path:inset(0 54.5% 0 0);transform-origin:45.5% 85%;animation:tail 11s cubic-bezier(.45,0,.25,1) infinite 3s}
+.iguana .tail{clip-path:inset(0 54.5% 0 0);transform-origin:45.5% 85%;animation:tail 4.8s cubic-bezier(.45,0,.25,1) infinite 1.8s}
 .iguana .tail-base{clip-path:inset(0 0 0 22.7%)}
-.iguana .tail-tip{clip-path:inset(0 77.3% 0 0);transform-origin:22.7% 93%;animation:tip 11s cubic-bezier(.45,0,.25,1) infinite 3s}
-.iguana .head{clip-path:polygon(74.6% 0,100% 0,100% 76.3%,83.3% 76.3%,78.8% 54.5%,74.6% 46.8%);transform-origin:76.1% 46.8%;animation:head 11s cubic-bezier(.45,0,.25,1) infinite 3s}
-@keyframes tail{0%,62%,100%{transform:rotate(0)}74%,84%{transform:rotate(3deg)}}
-@keyframes tip{0%,62%,100%{transform:rotate(0)}74%,84%{transform:rotate(7deg)}}
-@keyframes head{0%,64%,100%{transform:rotate(0)}76%,84%{transform:rotate(-3deg)}}
+.iguana .tail-tip{clip-path:inset(0 77.3% 0 0);transform-origin:22.7% 93%;animation:tip 4.8s cubic-bezier(.45,0,.25,1) infinite 1.8s}
+.iguana .head{clip-path:polygon(74.6% 0,100% 0,100% 76.3%,83.3% 76.3%,78.8% 54.5%,74.6% 46.8%);transform-origin:76.1% 46.8%;animation:head 4.8s cubic-bezier(.45,0,.25,1) infinite 1.8s}
+@keyframes tail{0%,30%,100%{transform:rotate(0)}52%,72%{transform:rotate(3deg)}}
+@keyframes tip{0%,30%,100%{transform:rotate(0)}52%,72%{transform:rotate(7deg)}}
+@keyframes head{0%,34%,100%{transform:rotate(0)}56%,74%{transform:rotate(-3deg)}}
 /* project marks: owl (JATRIX) and condor (CondorPay), same line style as the iguana */
 .proj-id{display:flex;align-items:center;gap:20px}
 .mark{width:80px;height:80px;flex:none;overflow:visible}
@@ -249,4 +249,18 @@ footer a:hover{color:var(--fg)}
 .pr,.way{transition:background-color .3s}
 .pr:hover{background:var(--surface)}
 header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--signal);transform-origin:0 50%;transform:scaleX(var(--read,0))}
+.proj.jerry{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 72px}
+.jerry .side{display:flex;flex-direction:column;gap:22px;min-width:0}
+.jerry .code pre{white-space:pre-wrap}.jerry .code b{color:var(--signal)}
+.owl .eyes{animation:look 5s ease-in-out infinite}.condor .wing{transform-origin:62px 44px;animation:wing 4.6s ease-in-out infinite}.condor .far{transform-origin:46px 44px;animation:far 4.6s ease-in-out infinite}
+@keyframes look{0%,20%,100%{transform:none}30%,48%{transform:translateX(-4px)}60%,80%{transform:translateX(4px)}}
+@keyframes wing{0%,14%,86%,100%{transform:none}30%{transform:rotate(-66deg)}40%{transform:rotate(-38deg)}50%{transform:rotate(-68deg)}60%{transform:rotate(-38deg)}70%{transform:rotate(-66deg)}}
+@keyframes far{0%,14%,86%,100%{transform:none;opacity:0}20%,80%{opacity:1}30%{transform:rotate(66deg);opacity:1}40%{transform:rotate(38deg)}50%{transform:rotate(68deg)}60%{transform:rotate(38deg)}70%{transform:rotate(66deg);opacity:1}}
+/* Jerry eats grass beside its name */
+.mark.capy{width:172px;height:92px;fill:none;stroke:var(--fg);stroke-width:5;stroke-linecap:square}
+.capy .eye{fill:var(--signal);stroke:none}.capy .nose{fill:var(--fg);stroke:none}.capy .glint{fill:var(--surface);stroke:none}
+.capy .ear,.capy .grass,.capy .tuft{stroke:var(--ok)}
+.capy :is(.skin,.farBack,.farFront,.nearBack,.nearFront){fill:var(--surface)}.capy .skin{stroke:none}
+@media(max-width:520px){.mark.capy{width:134px;height:72px}}
+@media(max-width:860px){.proj.jerry{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
