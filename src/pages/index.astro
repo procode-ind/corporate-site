@@ -1,4 +1,6 @@
 ---
+import { asset } from '../asset';
+
 const title = 'ProCode Ind';
 const description =
   'ProCode Ind is an AI engineering workshop in Cartagena, Colombia. We build JATRIX and CondorPay in the open and share what we learn.';
@@ -26,7 +28,7 @@ const url = 'https://procodeind.com/';
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Ubuntu+Mono:wght@400;700&family=Ubuntu+Sans:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href={asset('/assets/site.css')} />
   </head>
   <body>
     <header class="top">
@@ -503,7 +505,7 @@ const url = 'https://procodeind.com/';
         >
       </div>
     </footer>
-    <script is:inline src="/assets/site.js"></script>
-    <script is:inline type="module" src="/assets/jerry.js"></script>
+    <script is:inline src={asset('/assets/site.js')}></script>
+    <script is:inline type="module" src={asset('/assets/jerry.js')}></script>
   </body>
 </html>
